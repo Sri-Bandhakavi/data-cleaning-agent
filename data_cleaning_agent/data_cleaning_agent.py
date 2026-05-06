@@ -198,15 +198,30 @@ def make_lightweight_data_cleaning_agent(
 
         dataset_summary = get_dataframe_summary(df)
         
-        # TODO: Expand this prompt with more detailed cleaning instructions
+        # prompt template for data cleaning
         data_cleaning_prompt = PromptTemplate(
             template="""
             You are a Data Cleaning Agent. Create a {function_name}() function to clean the data.
 
             Basic Cleaning Steps to implement:
-            1. Remove columns with more than 40% missing values
+           1. Remove low-information columns:
+                - Drop columns with more than 40% missing values
+                - Drop columns where all values are identical (including all-null columns)
             2. Impute missing values (mean for numeric, mode for categorical)
             3. Remove duplicate rows
+            4. Detect and handle outliers in numeric columns (use IQR method to remove or cap extreme values)
+            5. Standardize data types:
+                - Convert numeric columns to appropriate numeric types
+                - Parse date columns to datetime where applicable
+                - Ensure categorical/text columns are properly formatted
+            6. Standardize column names:
+                - Convert to lowercase
+                - Replace spaces with underscores
+                - Remove special characters (keep only letters, numbers, and underscores)
+            7. Round numeric columns:
+                - Round all float columns to 2 decimal places
+                - Keep integers unchanged where appropriate
+           
 
             User Instructions:
             {user_instructions}

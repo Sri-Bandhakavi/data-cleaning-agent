@@ -1,6 +1,37 @@
 # Data Cleaning Agent
 
-An AI-powered data cleaning agent that automatically cleans messy datasets using LangChain and LangGraph. The agent uses an LLM to generate and execute Python code for common data cleaning tasks like handling missing values, removing duplicates, and dropping low-quality columns.
+An AI-powered data cleaning agent that automatically cleans messy datasets using LangChain and LangGraph.
+
+This implementation extends the baseline agent with enhanced data cleaning capabilities, improved UI/UX, and Docker-based reproducible deployment.
+
+## Key Features
+
+### Intelligent Cleaning Agent
+- LLM-generated Python cleaning code
+- Automatic error handling and retry (up to 3 attempts)
+- Flexible, data-driven transformations
+
+### Data Cleaning Capabilities
+- Missing value handling
+- Duplicate removal
+- Outlier detection (IQR-based)
+- Data type standardization (numeric, datetime)
+- Column name standardization (lowercase, underscores)
+- Numeric rounding
+- Safe column filtering (avoids risky drops)
+
+### Streamlit Interface
+- Data quality summary (missing values, duplicates, high-missing columns)
+- Before vs after comparison metrics
+- Cleaned data preview + download
+- Expandable sections for readability
+- Generated code visibility
+- Clear error handling
+
+### Dockerized Deployment
+- Fully containerized app
+- Reproducible environment
+- Runs locally with a single command
 
 ## How It Works
 
@@ -11,6 +42,21 @@ The agent follows a simple workflow:
 4. **Retry**: Automatically fixes errors if the generated code fails (up to 3 attempts)
 
 This approach combines the flexibility of LLMs with the reliability of pandas operations.
+
+The agent is designed to be extensible, allowing additional cleaning transformations to be incorporated as needed based on use case requirements.
+
+
+## Docker Usage
+
+### Build the image
+```bash
+docker build -t data-cleaning-agent .
+
+docker run -p 8501:8501 --env-file .env data-cleaning-agent
+``` 
+
+Then open:
+http://localhost:8501
 
 ## Setup
 
@@ -127,6 +173,21 @@ agent.invoke_agent(
 )
 ```
 
+## Screenshots
+
+### Before Cleaning
+![Before Cleaning](screenshots/before_cleaning.png)
+
+### Before Cleaning (Details)
+![Before Cleaning Drill Down](screenshots/before_cleaning_drill_down.png)
+
+### After Cleaning
+![After Cleaning](screenshots/after_cleaning.png)
+
+### After Cleaning (Details)
+![After Cleaning Drill Down](screenshots/after_cleaning_drill_down.png)
+
+
 ## Project Structure
 
 ```
@@ -136,9 +197,19 @@ data-cleaning-agent/
 │   ├── data_cleaning_agent.py  # Main agent class
 │   └── utils.py                # Utility functions
 ├── app.py                      # Streamlit interface
-├── pyproject.toml              # Dependencies configuration
+├── Dockerfile                  # Container configuration
+├── requirements.txt           # Docker dependencies
+├── pyproject.toml              # Poetry dependencies (local dev)
 ├── poetry.lock                 # Locked dependency versions
+├── screenshots/               # UI screenshots
+│   ├── before_cleaning.png
+│   ├── before_cleaning_drill_down.png
+│   ├── after_cleaning.png
+│   └── after_cleaning_drill_down.png
+├── .env.example               # Environment variable template
+├── .dockerignore
+├── .gitignore
 └── README.md
 ```
 
-**Important**: The `poetry.lock` file is committed to ensure all users get identical, tested dependency versions.
+**Important**: **Note**: Poetry is used for local development, while Docker uses `requirements.txt` for containerized execution.
