@@ -2,7 +2,7 @@
 
 An AI-powered data cleaning agent that automatically cleans messy datasets using LangChain and LangGraph.
 
-This implementation extends the baseline agent with enhanced data cleaning capabilities, improved UI/UX, and Docker-based reproducible deployment.
+The project includes a Streamlit-based interface for uploading, cleaning, and reviewing datasets, along with Docker-based reproducible deployment.
 
 ## Key Features
 
@@ -11,7 +11,7 @@ This implementation extends the baseline agent with enhanced data cleaning capab
 - Automatic error handling and retry (up to 3 attempts)
 - Flexible, data-driven transformations
 
-### Data Cleaning Capabilities
+### Data Cleaning Capabilities 
 - Missing value handling
 - Duplicate removal
 - Outlier detection (IQR-based)
@@ -21,10 +21,11 @@ This implementation extends the baseline agent with enhanced data cleaning capab
 - Safe column filtering (avoids risky drops)
 
 ### Streamlit Interface
+- Dataframe upload for cleaning (as a .csv file currently)
 - Data quality summary (missing values, duplicates, high-missing columns)
 - Before vs after comparison metrics
 - Cleaned data preview + download
-- Expandable sections for readability
+- Expandable sections for deeper drill-down
 - Generated code visibility
 - Clear error handling
 

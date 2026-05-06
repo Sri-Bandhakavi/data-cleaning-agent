@@ -204,7 +204,7 @@ def make_lightweight_data_cleaning_agent(
             You are a Data Cleaning Agent. Create a {function_name}() function to clean the data.
 
             Basic Cleaning Steps to implement:
-           1. Remove low-information columns:
+            1. Remove low-information columns:
                 - Drop columns with more than 40% missing values
                 - Drop columns where all values are identical (including all-null columns)
             2. Impute missing values (mean for numeric, mode for categorical)
